@@ -1,0 +1,32 @@
+Vehicle Number Plate Dataset Collection System
+
+Project Description:
+This application is designed to collect and manage a vehicle number plate dataset using a browser-based camera capture interface. It is built around Streamlit for the web UI and Ultralytics YOLOv8 for number plate detection. The app captures a single frame from the client device camera, detects and annotates detected license plates, saves the full frame and cropped plate images, writes YOLO-format annotation labels, and tracks every capture in a CSV metadata file.
+
+Key Features:
+- Vehicle registration form for number plate dataset collection
+- Client-side camera capture via Streamlit `st.camera_input()`
+- YOLOv8 plate detection using a model stored in the `model/` directory
+- Saves full-frame images to `vehicle_dataset/images/`
+- Saves cropped plate images to `vehicle_dataset/plates/`
+- Saves YOLO annotation files to `vehicle_dataset/labels/`
+- Tracks capture metadata in `vehicle_dataset/records.csv`
+- Displays recent capture records and dataset summary metrics in the UI
+
+Actual dependencies used by the project:
+- `streamlit`: Web interface and camera input widget
+- `opencv-python`: Image conversion, annotation drawing, and BGR/RGB color handling
+- `ultralytics`: YOLOv8 model loading and object detection
+- `numpy`: Array conversion and image processing support
+- `pandas`: CSV record loading and metadata management
+- `python-dateutil`: Used indirectly by pandas for timestamp parsing and writing
+
+Usage Notes:
+- Place a YOLOv8 model file such as `yolov8_plate.pt` or `yolov8n.pt` inside the `model/` directory.
+- Run the app with `python -m streamlit run streamlit_app.py`.
+- The app is designed for single-capture sessions: one vehicle entry yields one captured plate image.
+
+File(s) to edit for configuration:
+- `streamlit_app.py` for UI and capture flow
+- `capture.py` for image processing and YOLO detection
+- `dataset_manager.py` for dataset file handling and metadata management
