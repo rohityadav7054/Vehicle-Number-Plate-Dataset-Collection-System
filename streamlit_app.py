@@ -125,7 +125,7 @@ def main():
                                         st.image(
                                             annotated,
                                             caption="Detection Result with Bounding Box",
-                                            width=None,
+                                            width="stretch",
                                         )
                                 else:
                                     with detection_results:
